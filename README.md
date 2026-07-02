@@ -47,8 +47,6 @@ python pipeline/training/train.py --config configs/default.yaml
 - [ ] A/B testing between model versions
 - [ ] ONNX export for cross-language serving
 
-## Interview Talking Points
-
 **"What is Bayesian hyperparameter optimization?"**
 Instead of trying all combinations (grid) or random ones (random search), Bayesian optimization builds a probabilistic model of which hyperparameters are likely to perform well based on previous trials. It focuses search on promising regions, needing ~3x fewer trials than grid search.
 

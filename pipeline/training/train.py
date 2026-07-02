@@ -1,9 +1,3 @@
-"""
-AutoML Training Pipeline
-
-Orchestrates: data loading → validation → feature engineering → 
-model selection → training → evaluation → registry.
-"""
 import mlflow
 import mlflow.sklearn
 import optuna
@@ -85,14 +79,8 @@ class FeatureEngineer:
 
 
 class ModelSelector:
-    """
     Bayesian hyperparameter optimization using Optuna.
 
-    Why Optuna over GridSearchCV?
-    GridSearchCV tries every combination: 5 params × 5 values = 3125 trials.
-    Optuna uses Tree-structured Parzen Estimator (TPE) — a Bayesian approach
-    that focuses on promising regions. Gets to 90% quality in ~50 trials.
-    """
     def __init__(self, n_trials: int = 50, cv_folds: int = 5):
         self.n_trials = n_trials
         self.cv_folds = cv_folds
@@ -140,9 +128,6 @@ class ModelSelector:
 
 
 class ModelEvaluator:
-    """
-    Comprehensive evaluation: metrics + SHAP explainability.
-    """
     def evaluate(self, model, X_test, y_test, feature_names: List[str]) -> Dict:
         y_pred = model.predict(X_test)
         y_prob = model.predict_proba(X_test)[:, 1] if hasattr(model, "predict_proba") else y_pred
